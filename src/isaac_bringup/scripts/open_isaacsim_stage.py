@@ -27,6 +27,8 @@ import omni.timeline
 
 OMNI_ANIM_PEOPLE_COMMAND_PATH = "/exts/omni.anim.people/command_settings/command_file_path"
 OMNI_ANIM_PEOPLE_NAVMESH_ENABLED = "/exts/omni.anim.people/navigation_settings/navmesh_enabled"
+OMNI_ANIM_PEOPLE_CHARACTER_ROOT = "/persistent/exts/omni.anim.people/character_prim_path"
+OMNI_ANIM_PEOPLE_EXT = "omni.anim.people"
 
 def main():
     parser = argparse.ArgumentParser()
@@ -52,15 +54,28 @@ def main():
         open_stage_async(options.path, options.start_on_play, options.bake_navmesh)
     )
 
+async def ensure_people_extension_async():
+    """Enable omni.anim.people before character scripts run."""
+    import omni.kit.app
+
+    ext_mgr = omni.kit.app.get_app().get_extension_manager()
+    if not ext_mgr.is_extension_enabled(OMNI_ANIM_PEOPLE_EXT):
+        ext_mgr.set_extension_enabled_immediate(OMNI_ANIM_PEOPLE_EXT, True)
+        for _ in range(60):
+            await omni.kit.app.get_app().next_update_async()
+
+
 def configure_character_command_file(usd_path: str) -> bool:
     """Point omni.anim.people at a command file beside the opened stage (if present)."""
     stage_dir = os.path.dirname(os.path.abspath(usd_path))
+    settings = carb.settings.get_settings()
+    settings.set(OMNI_ANIM_PEOPLE_CHARACTER_ROOT, "/World/Characters")
+    settings.set(OMNI_ANIM_PEOPLE_NAVMESH_ENABLED, True)
+
     for name in ("command.txt", "default_command.txt"):
         command_file = os.path.join(stage_dir, name)
         if os.path.isfile(command_file):
-            settings = carb.settings.get_settings()
             settings.set(OMNI_ANIM_PEOPLE_COMMAND_PATH, command_file)
-            settings.set(OMNI_ANIM_PEOPLE_NAVMESH_ENABLED, True)
             carb.log_info(f"Character command file set to: {command_file}")
             return True
     carb.log_warn(
@@ -125,20 +140,21 @@ async def open_stage_async(path: str, start_on_play: bool, bake_navmesh: bool):
             carb.log_error(f"Failed to open stage {path}: {error}.")
         else:
             configure_character_command_file(path)
+            await ensure_people_extension_async()
+
+            # Let prims and references finish resolving before navmesh bake / play.
+            for _ in range(15):
+                await omni.kit.app.get_app().next_update_async()
+
+            # Navmesh must exist before Play — GoTo commands fail if characters start first.
+            if bake_navmesh:
+                await bake_navmesh_async()
+                for _ in range(5):
+                    await omni.kit.app.get_app().next_update_async()
+
             if timeline_interface is not None:
-                await omni.kit.app.get_app().next_update_async()
-                await omni.kit.app.get_app().next_update_async()
                 timeline_interface.play()
                 print("Stage loaded and simulation is playing.")
-                if bake_navmesh:
-                    for _ in range(10):
-                        await omni.kit.app.get_app().next_update_async()
-                    await bake_navmesh_async()
-            elif bake_navmesh:
-                for _ in range(10):
-                    await omni.kit.app.get_app().next_update_async()
-                await bake_navmesh_async()
-            pass
     result, _ = await omni.client.stat_async(path)
     if result == omni.client.Result.OK:
         await _open_stage_internal(path)

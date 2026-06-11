@@ -1,0 +1,111 @@
+# ── Isaac Sim Replicator Agent (IRA) / Actor SDG configuration ───────────────
+# Extension: isaacsim.replicator.agent  (Isaac Sim 5.1)
+# UI:        Tools → Action and Event Data Generation → Actor SDG
+#
+# This file lives beside warehouse.usda and command.txt in the warehouse_scenes
+# package. Load it from the Actor SDG panel (Load Config).
+#
+# Workflow
+# --------
+# 1. Open Isaac Sim (or: ros2 launch isaac_bringup sim.launch.py — skip Play first
+#    if you want Actor SDG to run "Set Up Simulation" on a clean stage).
+# 2. Actor SDG → Load Config → select this file (ira_config.yaml).
+# 3. Click "Set Up Simulation" — loads warehouse.usda, bakes NavMesh, wires 8
+#    characters under /World/Characters (uses existing prims if already in scene).
+# 4. Click "Generate Random Commands" — writes movement commands to command.txt.
+# 5. Press Play (if not already playing), then "Start Data Generation".
+#
+# Paths in command_file and output_dir are relative to this config file.
+# scene.asset_path must point at warehouse.usda (same folder) or an absolute path.
+#
+# After colcon build, config path is:
+#   install/warehouse_scenes/share/warehouse_scenes/scenes/ira_config.yaml
+#
+# Headless example:
+#   cd ~/isaac-sim
+#   ./python.sh tools/actor_sdg/actor_sdg.py \
+#       --config /path/to/robot_ws/install/warehouse_scenes/share/warehouse_scenes/scenes/ira_config.yaml \
+#       --output /tmp/ira_out
+
+isaacsim.replicator.agent:
+  version: 0.7.0
+
+  global:
+    seed: 1
+    simulation_length: 1800
+
+  scene:
+    asset_path: warehouse.usda
+
+  character:
+    asset_path: https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/People/Characters/
+    command_file: command.txt
+    filters: []
+    navigation_area:
+    - Walkable
+    num: 8
+    spawn_area:
+    - Walkable
+
+  robot:
+    command_file: default_robot_command.txt
+    iw_hub_num: 0
+    nova_carter_num: 0
+    navigation_area: []
+    spawn_area: []
+    write_data: false
+
+  sensor:
+    camera_num: 4
+
+  replicator:
+    writer: IRABasicWriter
+    parameters:
+      object_info_bounding_box_2d_tight: false
+      object_info_bounding_box_2d_loose: false
+      object_info_bounding_box_3d: false
+      agent_info_skeleton_data: false
+      output_dir: ira_output
+      semantic_filter_predicate: class:character|robot;id:*
+      image_output_format: png
+      rgb: true
+      camera_params: true
+      semantic_segmentation: false
+      instance_id_segmentation: false
+      instance_segmentation: false
+      distance_to_camera: false
+      distance_to_image_plane: false
+      colorize_depth: false
+      colorize_semantic_segmentation: true
+      colorize_instance_id_segmentation: true
+      colorize_instance_segmentation: true
+      occlusion: false
+      normals: false
+      motion_vectors: false
+      pointcloud: false
+      pointcloud_include_unlabelled: false
+      use_common_output_dir: false
+
+  response:
+    response_list:
+    - CommandResponse:
+        name: default response
+        priority: 1
+        pick_agent: first_available
+        resume: true
+        position: (0,0,0)
+        trigger:
+          type: time
+          time: 5.0
+        commands: []
+
+  event:
+    event_list:
+    - ToppleEvent:
+        name: default topple event
+        topple_item:
+          item: $random_loose_item$
+          topple_nearby_radius: 1.5
+        trigger:
+          type: time
+          time: 5.0

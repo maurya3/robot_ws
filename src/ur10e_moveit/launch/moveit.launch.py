@@ -80,11 +80,19 @@ def generate_launch_description():
             description="Use /clock from Isaac Sim (isaac_clock_bridge). "
             "Keeps TF stamps on the sim clock and avoids jump-back warnings.",
         ),
+        DeclareLaunchArgument(
+            "rviz_config",
+            default_value=str(
+                Path(get_package_share_directory("ur10e_moveit")) / "config" / "moveit.rviz"
+            ),
+            description="RViz config (MoveIt MotionPlanning panel)",
+        ),
     ]
 
     launch_rviz = LaunchConfiguration("launch_rviz")
     launch_servo = LaunchConfiguration("launch_servo")
     use_sim_time = LaunchConfiguration("use_sim_time")
+    rviz_config = LaunchConfiguration("rviz_config")
     use_sim_time_true = IfCondition(PythonExpression(["'", use_sim_time, "' == 'true'"]))
     launch_servo_true = IfCondition(PythonExpression(["'", launch_servo, "' == 'true'"]))
 
@@ -228,16 +236,13 @@ def generate_launch_description():
         ],
     )
 
-    rviz_config_file = PathJoinSubstitution(
-        [FindPackageShare("ur10e_moveit"), "config", "moveit.rviz"]
-    )
     rviz_node = Node(
         package="rviz2",
         condition=IfCondition(launch_rviz),
         executable="rviz2",
         name="rviz2_moveit",
         output="log",
-        arguments=["-d", rviz_config_file],
+        arguments=["-d", rviz_config],
         parameters=[
             moveit_config.robot_description,
             moveit_config.robot_description_semantic,

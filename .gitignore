@@ -18,3 +18,6 @@ __pycache__/
 
 # Local backups (keep out of repo)
 backups/
+
+# Actor SDG / IRA generated data
+**/ira_output/

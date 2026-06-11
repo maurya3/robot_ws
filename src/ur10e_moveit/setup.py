@@ -12,7 +12,10 @@ setup(
         ("share/ament_index/resource_index/packages", [f"resource/{package_name}"]),
         (f"share/{package_name}", ["package.xml"]),
         (f"share/{package_name}/launch", glob("launch/*.py")),
-        (f"share/{package_name}/config", glob("config/*.yaml") + glob("config/*.xacro")),
+        (
+            f"share/{package_name}/config",
+            glob("config/*.yaml") + glob("config/*.xacro") + glob("config/*.rviz"),
+        ),
         (f"share/{package_name}/config/urdf", glob("config/urdf/*.urdf")),
     ],
     install_requires=["setuptools"],

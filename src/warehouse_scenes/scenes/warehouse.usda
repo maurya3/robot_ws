@@ -8,7 +8,7 @@
             }
             dictionary Perspective = {
                 double3 position = (1.3029794211271162, -24.72385447663305, 5.611887578910289)
-                double3 target = (5.310077706150462, -10.599490532931725, 1.7591439075201718)
+                double3 target = (5.310077471053909, -10.599490466234561, 1.759143907520171)
             }
             dictionary Right = {
                 double3 position = (0, -5, 0)
@@ -101,8 +101,8 @@ def Xform "World"
                 delete uint inputs:execIn.connect = </World/iw_hub_ROS/differential_drive/ros2_subscribe_twist.outputs:execOut>
                 prepend uint inputs:execIn.connect = </World/iw_hub_ROS/differential_drive/on_playback_tick.outputs:tick>
                 custom double inputs:maxAcceleration = 1.2
-                custom double inputs:maxAngularAcceleration = 1.0
-                custom double inputs:maxAngularSpeed = 1.0
+                custom double inputs:maxAngularAcceleration = 1
+                custom double inputs:maxAngularSpeed = 1
                 custom double inputs:maxDeceleration = 1.8
                 custom double inputs:maxLinearSpeed = 2.2
                 custom double inputs:maxWheelSpeed = 27.5
@@ -197,8 +197,8 @@ def Xform "World"
 
             over "Cylinder"
             {
-                rel physics:simulationOwner
                 float physics:dynamicFriction = 1.2
+                rel physics:simulationOwner
                 float physics:staticFriction = 1.2
             }
         }
@@ -209,8 +209,8 @@ def Xform "World"
 
             over "Cylinder"
             {
-                rel physics:simulationOwner
                 float physics:dynamicFriction = 1.2
+                rel physics:simulationOwner
                 float physics:staticFriction = 1.2
             }
         }
@@ -275,14 +275,14 @@ def Xform "World"
 
         over "left_wheel_joint"
         {
-            float drive:angular:physics:damping = 1e6
+            float drive:angular:physics:damping = 1000000
             float physics:lowerLimit = -inf
             float physics:upperLimit = inf
         }
 
         over "right_wheel_joint"
         {
-            float drive:angular:physics:damping = 1e6
+            float drive:angular:physics:damping = 1000000
             float physics:lowerLimit = -inf
             float physics:upperLimit = inf
         }
@@ -1033,7 +1033,7 @@ def Xform "World"
                         custom float anim:graph:variable:Value0
                         custom float anim:graph:variable:Walk
                         rel animationGraph = </World/Characters/Biped_Setup/CharacterAnimation/AnimationGraph>
-                        uniform asset[] omni:scripting:scripts = [@./assets/omni_anim_people_scripts/character_behavior.py@] (
+                        uniform asset[] omni:scripting:scripts = [@/home/dm/isaac-sim/extscache/omni.anim.people-0.7.9+107.3.3/omni/anim/people/scripts/character_behavior.py@] (
                             customData = {
                                 dictionary fileExts = {
                                     string "*.py" = "Python File"
@@ -1119,7 +1119,7 @@ def Xform "World"
                     custom float anim:graph:variable:Value0
                     custom float anim:graph:variable:Walk
                     rel animationGraph = </World/Characters/Biped_Setup/CharacterAnimation/AnimationGraph>
-                    uniform asset[] omni:scripting:scripts = [@./assets/omni_anim_people_scripts/character_behavior.py@] (
+                    uniform asset[] omni:scripting:scripts = [@/home/dm/isaac-sim/extscache/omni.anim.people-0.7.9+107.3.3/omni/anim/people/scripts/character_behavior.py@] (
                         customData = {
                             dictionary fileExts = {
                                 string "*.py" = "Python File"
@@ -1204,7 +1204,7 @@ def Xform "World"
                     custom float anim:graph:variable:Value0
                     custom float anim:graph:variable:Walk
                     rel animationGraph = </World/Characters/Biped_Setup/CharacterAnimation/AnimationGraph>
-                    uniform asset[] omni:scripting:scripts = [@./assets/omni_anim_people_scripts/character_behavior.py@] (
+                    uniform asset[] omni:scripting:scripts = [@/home/dm/isaac-sim/extscache/omni.anim.people-0.7.9+107.3.3/omni/anim/people/scripts/character_behavior.py@] (
                         customData = {
                             dictionary fileExts = {
                                 string "*.py" = "Python File"
@@ -1321,7 +1321,7 @@ def Xform "World"
                     custom float anim:graph:variable:Value0
                     custom float anim:graph:variable:Walk
                     rel animationGraph = </World/Characters/Biped_Setup/CharacterAnimation/AnimationGraph>
-                    uniform asset[] omni:scripting:scripts = [@./assets/omni_anim_people_scripts/character_behavior.py@] (
+                    uniform asset[] omni:scripting:scripts = [@/home/dm/isaac-sim/extscache/omni.anim.people-0.7.9+107.3.3/omni/anim/people/scripts/character_behavior.py@] (
                         customData = {
                             dictionary fileExts = {
                                 string "*.py" = "Python File"
@@ -1440,7 +1440,7 @@ def Xform "World"
                         custom float anim:graph:variable:Value0
                         custom float anim:graph:variable:Walk
                         rel animationGraph = </World/Characters/Biped_Setup/CharacterAnimation/AnimationGraph>
-                        uniform asset[] omni:scripting:scripts = [@./assets/omni_anim_people_scripts/character_behavior.py@] (
+                        uniform asset[] omni:scripting:scripts = [@/home/dm/isaac-sim/extscache/omni.anim.people-0.7.9+107.3.3/omni/anim/people/scripts/character_behavior.py@] (
                             customData = {
                                 dictionary fileExts = {
                                     string "*.py" = "Python File"
@@ -1550,7 +1550,7 @@ def Xform "World"
                     custom float anim:graph:variable:Value0
                     custom float anim:graph:variable:Walk
                     rel animationGraph = </World/Characters/Biped_Setup/CharacterAnimation/AnimationGraph>
-                    uniform asset[] omni:scripting:scripts = [@./assets/omni_anim_people_scripts/character_behavior.py@] (
+                    uniform asset[] omni:scripting:scripts = [@/home/dm/isaac-sim/extscache/omni.anim.people-0.7.9+107.3.3/omni/anim/people/scripts/character_behavior.py@] (
                         customData = {
                             dictionary fileExts = {
                                 string "*.py" = "Python File"
@@ -1659,7 +1659,7 @@ def Xform "World"
                     custom float anim:graph:variable:Value0
                     custom float anim:graph:variable:Walk
                     rel animationGraph = </World/Characters/Biped_Setup/CharacterAnimation/AnimationGraph>
-                    uniform asset[] omni:scripting:scripts = [@./assets/omni_anim_people_scripts/character_behavior.py@] (
+                    uniform asset[] omni:scripting:scripts = [@/home/dm/isaac-sim/extscache/omni.anim.people-0.7.9+107.3.3/omni/anim/people/scripts/character_behavior.py@] (
                         customData = {
                             dictionary fileExts = {
                                 string "*.py" = "Python File"
@@ -1760,7 +1760,7 @@ def Xform "World"
                     custom float anim:graph:variable:Value0
                     custom float anim:graph:variable:Walk
                     rel animationGraph = </World/Characters/Biped_Setup/CharacterAnimation/AnimationGraph>
-                    uniform asset[] omni:scripting:scripts = [@./assets/omni_anim_people_scripts/character_behavior.py@] (
+                    uniform asset[] omni:scripting:scripts = [@/home/dm/isaac-sim/extscache/omni.anim.people-0.7.9+107.3.3/omni/anim/people/scripts/character_behavior.py@] (
                         customData = {
                             dictionary fileExts = {
                                 string "*.py" = "Python File"
@@ -5552,6 +5552,66 @@ def "Render" (
                 custom bool overrideClipRange = 0
                 uniform int2 resolution = (1920, 1200)
             }
+
+            def RenderProduct "Replicator_74" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </World/iw_hub_ROS/chassis/front_hawk/right/camera_right>
+                bool omni:rtx:material:db:syncLoads = 1
+                bool omni:rtx:rt:ecoMode:enabled = 0
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                rel orderedVars = </Render/Vars/LdrColor>
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1920, 1200)
+            }
+
+            def RenderProduct "Replicator_75" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </World/iw_hub_ROS/chassis/front_hawk/left/camera_left>
+                bool omni:rtx:material:db:syncLoads = 1
+                bool omni:rtx:rt:ecoMode:enabled = 0
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                rel orderedVars = </Render/Vars/LdrColor>
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1920, 1200)
+            }
+
+            def RenderProduct "Replicator_76" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </World/iw_hub_ROS/chassis/Lidar_Front/RPLidar_S2E>
+                bool omni:rtx:material:db:syncLoads = 1
+                bool omni:rtx:rt:ecoMode:enabled = 0
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                rel orderedVars = </Render/Vars/LdrColor>
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1280, 720)
+            }
+
+            def RenderProduct "Replicator_77" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </World/iw_hub_ROS/chassis/Lidar_Rear/RPLidar_S2E>
+                bool omni:rtx:material:db:syncLoads = 1
+                bool omni:rtx:rt:ecoMode:enabled = 0
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                rel orderedVars = </Render/Vars/LdrColor>
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1280, 720)
+            }
         }
     }
 
@@ -5637,6 +5697,10 @@ def "Render" (
             </Render/OmniverseKit/HydraTextures/Replicator_71>,
             </Render/OmniverseKit/HydraTextures/Replicator_72>,
             </Render/OmniverseKit/HydraTextures/Replicator_73>,
+            </Render/OmniverseKit/HydraTextures/Replicator_74>,
+            </Render/OmniverseKit/HydraTextures/Replicator_75>,
+            </Render/OmniverseKit/HydraTextures/Replicator_76>,
+            </Render/OmniverseKit/HydraTextures/Replicator_77>,
         ]
     }
 

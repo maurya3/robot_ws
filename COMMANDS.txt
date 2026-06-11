@@ -118,8 +118,13 @@ ros2 launch ur10e_moveit servo.launch.py
 
 ─── ACTOR SDG (Isaac Sim UI) ─────────────────────────────────────────────────
 
-# Navmesh auto-bakes after Play (bake_navmesh_on_start:=true by default).
+# Navmesh auto-bakes before Play (bake_navmesh_on_start:=true by default).
 # command.txt ships beside warehouse.usda in warehouse_scenes package.
+# Characters need both command.txt and navmesh before simulation starts.
+
+# Actor SDG (IRA) — load config from warehouse_scenes package:
+#   .../share/warehouse_scenes/scenes/ira_config.yaml
+# Set Up Simulation → Generate Random Commands → Start Data Generation
 
 # Disable auto-bake:
 #   ros2 launch isaac_bringup sim.launch.py bake_navmesh_on_start:=false

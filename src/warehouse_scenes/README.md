@@ -7,7 +7,8 @@ Isaac Sim USD scene and bundled local assets. Installed to `share/warehouse_scen
 | File | Purpose |
 |------|---------|
 | `scenes/warehouse.usda` | Main scene (UR10e + iw_hub + warehouse) |
-| `scenes/command.txt` | Actor SDG character commands |
+| `scenes/command.txt` | Character movement commands (Actor SDG / omni.anim.people) |
+| `scenes/ira_config.yaml` | Actor SDG / IRA panel configuration |
 | `scenes/assets/` | Local USD sublayers, character scripts |
 
 ## Usage
