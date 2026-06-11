@@ -1,0 +1,82 @@
+Character GoTo 16.45 -8.78 0.0 _
+Character Idle 4.72
+Character GoTo 8.78 -20.49 0.0 _
+Character Idle 4.04
+Character GoTo 14.55 -9.05 0.0 _
+Character LookAround 3.02
+Character GoTo 3.45 -15.57 -0.0 _
+Character_01 LookAround 3.69
+Character_01 GoTo -6.08 -10.1 0.0 _
+Character_01 LookAround 2.38
+Character_01 Idle 2.09
+Character_01 GoTo 2.11 -19.73 0.0 _
+Character_01 Idle 2.66
+Character_01 LookAround 3.84
+Character_01 Idle 4.18
+Character_01 LookAround 3.04
+Character_01 GoTo 12.82 -21.41 -0.0 _
+Character_01 Idle 5.6
+Character_01 GoTo 19.99 -21.17 0.0 _
+Character_02 Idle 2.59
+Character_02 Idle 3.68
+Character_02 LookAround 3.5
+Character_02 Idle 4.12
+Character_02 Idle 5.38
+Character_02 LookAround 2.44
+Character_02 Idle 2.04
+Character_02 LookAround 3.25
+Character_02 Idle 3.25
+Character_02 Idle 3.14
+Character_02 LookAround 2.82
+Character_02 Idle 5.97
+Character_02 LookAround 3.28
+Character_02 Idle 2.06
+Character_02 Idle 2.91
+Character_02 LookAround 3.09
+Character_02 Idle 3.59
+Character_02 Idle 4.22
+Character_03 LookAround 2.7
+Character_03 Idle 3.66
+Character_03 GoTo -0.07 -13.72 0.0 _
+Character_03 Idle 3.93
+Character_03 GoTo -2.21 6.01 0.0 _
+Character_03 Idle 5.26
+Character_03 GoTo 8.07 7.42 0.0 _
+Character_03 LookAround 3.62
+Character_03 GoTo 10.44 -3.81 0.0 _
+Character_04 GoTo 4.15 -18.71 0.0 _
+Character_04 LookAround 2.48
+Character_04 GoTo 7.4 -9.84 -0.0 _
+Character_04 Idle 4.97
+Character_04 LookAround 3.79
+Character_04 GoTo -0.78 2.11 0.0 _
+Character_04 LookAround 2.34
+Character_04 Idle 2.58
+Character_04 GoTo 13.78 1.1 0.0 _
+Character_05 Idle 4.25
+Character_05 LookAround 2.43
+Character_05 GoTo 19.33 -17.47 0.0 _
+Character_05 Idle 5.42
+Character_05 GoTo 12.39 -10.46 -0.0 _
+Character_05 Idle 5.22
+Character_05 GoTo 16.4 -18.45 0.0 _
+Character_05 LookAround 2.02
+Character_05 Idle 2.6
+Character_05 GoTo 1.26 -13.44 -0.0 _
+Character_06 Idle 5.39
+Character_06 GoTo 4.46 -15.0 -0.0 _
+Character_06 Idle 4.0
+Character_06 GoTo -3.57 -18.97 0.0 _
+Character_06 Idle 5.1
+Character_06 GoTo -4.69 -3.11 -0.0 _
+Character_06 LookAround 3.6
+Character_06 GoTo 12.66 -10.87 -0.0 _
+Character_07 LookAround 2.18
+Character_07 Idle 5.4
+Character_07 GoTo 4.36 -8.52 0.0 _
+Character_07 Idle 4.22
+Character_07 GoTo -0.82 -0.67 0.0 _
+Character_07 Idle 2.2
+Character_07 GoTo 11.22 -15.91 -0.0 _
+Character_07 LookAround 2.99
+Character_07 GoTo -0.41 -18.09 0.0 _

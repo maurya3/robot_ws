@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<!--
+  UR10e URDF for Isaac Sim + MoveIt integration.
+  Uses joint_state_topic_hardware_interface/JointStateTopicSystem so
+  ros2_control talks directly to Isaac Sim over the /isaac_joint_states
+  and /isaac_joint_commands topics — no bridge node required.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ur">
+
+  <xacro:arg name="tf_prefix"         default="" />
+  <xacro:arg name="joint_limit_params" default="$(find ur10e_moveit)/config/ur10e_joint_limits.yaml"/>
+  <xacro:arg name="kinematics_params"  default="$(find ur_description)/config/ur10e/default_kinematics.yaml"/>
+  <xacro:arg name="physical_params"    default="$(find ur_description)/config/ur10e/physical_parameters.yaml"/>
+  <xacro:arg name="visual_params"      default="$(find ur_description)/config/ur10e/visual_parameters.yaml"/>
+
+  <!-- UR robot model (meshes, kinematics) -->
+  <xacro:include filename="$(find ur_description)/urdf/ur_macro.xacro"/>
+
+  <!-- Isaac Sim ros2_control hardware interface -->
+  <xacro:include filename="$(find ur10e_moveit)/config/ur10e_isaac.ros2_control.xacro"/>
+
+  <!-- Fixed world frame -->
+  <link name="world"/>
+
+  <!-- UR10e kinematic chain -->
+  <xacro:ur_robot
+    name="ur"
+    tf_prefix="$(arg tf_prefix)"
+    parent="world"
+    joint_limits_parameters_file="$(arg joint_limit_params)"
+    kinematics_parameters_file="$(arg kinematics_params)"
+    physical_parameters_file="$(arg physical_params)"
+    visual_parameters_file="$(arg visual_params)"
+    safety_limits="false"
+    safety_pos_margin="0.15"
+    safety_k_position="20"
+  >
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:ur_robot>
+
+  <!-- ros2_control block (hardware = Isaac Sim topics) -->
+  <xacro:ur10e_isaac_ros2_control name="ur"/>
+
+</robot>

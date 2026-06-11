@@ -1,0 +1,132 @@
+================================================================================
+robot_ws — Command reference (Isaac Sim + UR10e + MoveIt + Nav2)
+================================================================================
+
+─── ONE-TIME SETUP ───────────────────────────────────────────────────────────
+
+conda deactivate
+unset PYTHONPATH CONDA_PREFIX
+
+source /opt/ros/jazzy/setup.bash
+cd robot_ws
+colcon build --symlink-install
+source install/setup.bash
+
+
+─── EVERY SESSION — BEFORE ROS ───────────────────────────────────────────────
+
+conda deactivate
+unset PYTHONPATH CONDA_PREFIX
+
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+
+
+─── ISAAC SIM (do this first) ────────────────────────────────────────────────
+
+ros2 launch isaac_bringup sim.launch.py
+
+# Optional:
+#   ros2 launch isaac_bringup sim.launch.py install_path:=/path/to/isaac-sim
+#   ros2 launch isaac_bringup sim.launch.py dds_type:=fastdds
+
+Verify:
+  ros2 topic hz /isaac_joint_states
+  ros2 topic list | grep isaac
+
+
+─── MAIN STACK (terminal 1) ──────────────────────────────────────────────────
+
+ros2 launch ur10e_moveit moveit.launch.py
+
+Optional:
+  ros2 launch ur10e_moveit moveit.launch.py launch_rviz:=false
+  ros2 launch ur10e_moveit moveit.launch.py launch_servo:=true
+  ros2 launch ur10e_moveit moveit.launch.py use_sim_time:=false
+
+
+─── NAVIGATION (Isaac must be playing first) ─────────────────────────────────
+
+ros2 launch hub_navigation navigation.launch.py
+
+# Nav2 starts after 12 s (nav_startup_delay).
+# Set pose with RViz "2D Pose Estimate" if needed.
+# Verify:
+  ros2 topic hz /chassis/odom
+  ros2 topic hz /scan
+  ros2 topic hz /clock
+
+# Longer delay if Isaac loads slowly:
+#   ros2 launch hub_navigation navigation.launch.py nav_startup_delay:=20.0
+
+
+─── MOVEIT SERVO (after main stack) ─────────────────────────────────────────
+
+ros2 launch ur10e_moveit servo.launch.py
+
+
+─── SERVO: SWITCH COMMAND TYPE ───────────────────────────────────────────────
+
+ros2 service call /servo_node/switch_command_type moveit_msgs/srv/ServoCommandType "{command_type: 0}"
+ros2 service call /servo_node/switch_command_type moveit_msgs/srv/ServoCommandType "{command_type: 1}"
+ros2 service call /servo_node/switch_command_type moveit_msgs/srv/ServoCommandType "{command_type: 2}"
+
+
+─── SERVO: JOINT JOG ─────────────────────────────────────────────────────────
+
+ros2 run ur10e_moveit servo_joint_pub --ros-args -p joint_name:=wrist_2_joint -p velocity:=0.3
+ros2 run ur10e_moveit servo_joint_pub --ros-args -p joint_name:=wrist_1_joint -p velocity:=-0.3
+
+
+─── SERVO: CARTESIAN TWIST ───────────────────────────────────────────────────
+
+ros2 run ur10e_moveit servo_twist_pub --ros-args -p linear_z:=0.05
+ros2 run ur10e_moveit servo_twist_pub --ros-args -p linear_z:=-0.05
+ros2 run ur10e_moveit servo_twist_pub --ros-args -p linear_x:=0.05
+
+
+─── MOBILE BASE (iw_hub) ─────────────────────────────────────────────────────
+
+ros2 topic pub /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.3, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}" -r 10
+ros2 topic pub /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.0, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.5}}" -r 10
+ros2 topic pub /cmd_vel geometry_msgs/msg/Twist "{}" --once
+
+
+─── REBUILD AFTER CONFIG CHANGES ─────────────────────────────────────────────
+
+conda deactivate
+source /opt/ros/jazzy/setup.bash
+cd robot_ws
+colcon build --symlink-install
+source install/setup.bash
+
+
+─── TYPICAL WORKFLOW ─────────────────────────────────────────────────────────
+
+# Terminal A — Isaac Sim
+ros2 launch isaac_bringup sim.launch.py
+
+# Terminal B — MoveIt
+ros2 launch ur10e_moveit moveit.launch.py
+
+# Terminal C — Navigation (optional)
+ros2 launch hub_navigation navigation.launch.py
+
+# Terminal D — Servo (optional)
+ros2 launch ur10e_moveit servo.launch.py
+
+
+─── ACTOR SDG (Isaac Sim UI) ─────────────────────────────────────────────────
+
+# Navmesh auto-bakes after Play (bake_navmesh_on_start:=true by default).
+# command.txt ships beside warehouse.usda in warehouse_scenes package.
+
+# Disable auto-bake:
+#   ros2 launch isaac_bringup sim.launch.py bake_navmesh_on_start:=false
+
+
+─── DOCUMENTATION ────────────────────────────────────────────────────────────
+
+README.md
+docs/SETUP.md
+docs/TROUBLESHOOTING.md

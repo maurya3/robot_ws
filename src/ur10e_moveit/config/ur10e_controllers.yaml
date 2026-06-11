@@ -1,0 +1,52 @@
+# ros2_control controller configuration for UR10e + Robotiq 2F-140 in Isaac Sim.
+#
+# Hardware interface: JointStateTopicSystem
+#   reads:  /isaac_joint_states   (from Isaac Sim)
+#   writes: /isaac_joint_commands (to Isaac Sim)
+#
+# Controllers:
+#   joint_state_broadcaster     — re-publishes hw state to /joint_states
+#   joint_trajectory_controller — FollowJointTrajectory for 6 UR10e arm joints
+#                                 (name matches ur_moveit_config's moveit_controllers.yaml)
+#   gripper_controller          — GripperAction for Robotiq 2F-140 finger_joint
+
+controller_manager:
+  ros__parameters:
+    update_rate: 125  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    joint_trajectory_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    gripper_controller:
+      type: position_controllers/GripperActionController
+
+joint_trajectory_controller:
+  ros__parameters:
+    joints:
+      - shoulder_pan_joint
+      - shoulder_lift_joint
+      - elbow_joint
+      - wrist_1_joint
+      - wrist_2_joint
+      - wrist_3_joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    open_loop_control: false
+    allow_partial_joints_goal: false
+    constraints:
+      stopped_velocity_tolerance: 0.01
+      goal_time: 0.0
+
+gripper_controller:
+  ros__parameters:
+    joint: finger_joint
+    action_monitor_rate: 20.0
+    allow_stalling: false
+    stall_velocity_threshold: 0.001
+    stall_timeout: 1.0

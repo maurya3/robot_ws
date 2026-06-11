@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<!--
+  Combined UR10e + Robotiq 2F-140 URDF for Isaac Sim + MoveIt integration.
+
+  Robot model sources:
+    UR10e   : ur_description (ros-jazzy-ur-description / Universal_Robots_ROS2_Driver)
+    Gripper : robotiq_gripper (local, from ros-industrial-attic/robotiq)
+
+  Hardware interface: joint_state_topic_hardware_interface/JointStateTopicSystem
+    Reads  /isaac_joint_states   → ros2_control state
+    Writes /isaac_joint_commands ← ros2_control command
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ur10e_robotiq2f140">
+
+  <xacro:arg name="tf_prefix"          default="" />
+  <xacro:arg name="joint_limit_params" default="$(find ur10e_moveit)/config/ur10e_joint_limits.yaml"/>
+  <xacro:arg name="kinematics_params"  default="$(find ur_description)/config/ur10e/default_kinematics.yaml"/>
+  <xacro:arg name="physical_params"    default="$(find ur_description)/config/ur10e/physical_parameters.yaml"/>
+  <xacro:arg name="visual_params"      default="$(find ur_description)/config/ur10e/visual_parameters.yaml"/>
+
+  <!-- UR10e kinematic model -->
+  <xacro:include filename="$(find ur_description)/urdf/ur_macro.xacro"/>
+
+  <!-- Robotiq 2F-140 gripper model -->
+  <xacro:include filename="$(find robotiq_gripper)/urdf/robotiq_arg2f_140_model_macro.xacro"/>
+
+  <!-- Isaac Sim ros2_control hardware interface -->
+  <xacro:include filename="$(find ur10e_moveit)/config/ur10e_isaac.ros2_control.xacro"/>
+
+  <!-- Fixed world frame -->
+  <link name="world"/>
+
+  <!-- UR10e kinematic chain (world → base_link → ... → tool0) -->
+  <xacro:ur_robot
+    name="ur"
+    tf_prefix="$(arg tf_prefix)"
+    parent="world"
+    joint_limits_parameters_file="$(arg joint_limit_params)"
+    kinematics_parameters_file="$(arg kinematics_params)"
+    physical_parameters_file="$(arg physical_params)"
+    visual_parameters_file="$(arg visual_params)"
+    safety_limits="false"
+    safety_pos_margin="0.15"
+    safety_k_position="20"
+  >
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:ur_robot>
+
+  <!-- Robotiq 2F-140 gripper (tool0 → robotiq_arg2f_base_link) -->
+  <xacro:robotiq_arg2f_140 prefix=""/>
+
+  <!-- Attach gripper base to UR10e tool0 flange -->
+  <joint name="tool0-robotiq_base" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 ${pi/2}"/>
+    <parent link="tool0"/>
+    <child  link="robotiq_arg2f_base_link"/>
+  </joint>
+
+  <!-- ros2_control hardware block (JointStateTopicSystem → Isaac Sim topics) -->
+  <xacro:ur10e_isaac_ros2_control name="ur"/>
+
+</robot>

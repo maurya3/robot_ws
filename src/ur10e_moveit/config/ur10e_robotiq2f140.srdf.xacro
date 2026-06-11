@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SRDF for UR10e + Robotiq 2F-140 (Isaac Sim + MoveIt).
+  Reuses the UR SRDF macro (groups, group states, arm collision pairs) and adds:
+    - gripper planning group + end effector
+    - disable_collisions for the gripper linkage (links are permanently in
+      contact by design — the 4-bar finger mechanism)
+-->
+<robot xmlns:xacro="http://wiki.ros.org/xacro" name="ur10e_robotiq2f140">
+
+  <xacro:include filename="$(find ur10e_moveit)/config/ur10e_ur_macro.srdf.xacro"/>
+  <xacro:ur_srdf/>
+
+  <!-- ── Gripper group ──────────────────────────────────────────────────── -->
+  <group name="gripper">
+    <joint name="finger_joint"/>
+  </group>
+  <group_state name="open" group="gripper">
+    <joint name="finger_joint" value="0.0301"/>
+  </group_state>
+  <group_state name="closed" group="gripper">
+    <joint name="finger_joint" value="0.7"/>
+  </group_state>
+  <group_state name="bin_drop" group="gripper">
+    <joint name="finger_joint" value="0.7032"/>
+  </group_state>
+  <group_state name="front_look" group="gripper">
+    <joint name="finger_joint" value="0.6983"/>
+  </group_state>
+  <end_effector name="robotiq_gripper" parent_link="tool0" group="gripper" parent_group="ur_manipulator"/>
+
+  <!-- Mimic joints are passive -->
+  <passive_joint name="left_inner_knuckle_joint"/>
+  <passive_joint name="left_inner_finger_joint"/>
+  <passive_joint name="right_outer_knuckle_joint"/>
+  <passive_joint name="right_inner_knuckle_joint"/>
+  <passive_joint name="right_inner_finger_joint"/>
+
+  <!-- ── Gripper internal collision pairs (mechanism is self-touching) ──── -->
+  <disable_collisions link1="robotiq_arg2f_base_link" link2="left_outer_knuckle" reason="Adjacent"/>
+  <disable_collisions link1="robotiq_arg2f_base_link" link2="left_outer_finger" reason="Never"/>
+  <disable_collisions link1="robotiq_arg2f_base_link" link2="left_inner_knuckle" reason="Adjacent"/>
+  <disable_collisions link1="robotiq_arg2f_base_link" link2="left_inner_finger" reason="Never"/>
+  <disable_collisions link1="robotiq_arg2f_base_link" link2="left_inner_finger_pad" reason="Never"/>
+  <disable_collisions link1="robotiq_arg2f_base_link" link2="right_outer_knuckle" reason="Adjacent"/>
+  <disable_collisions link1="robotiq_arg2f_base_link" link2="right_outer_finger" reason="Never"/>
+  <disable_collisions link1="robotiq_arg2f_base_link" link2="right_inner_knuckle" reason="Adjacent"/>
+  <disable_collisions link1="robotiq_arg2f_base_link" link2="right_inner_finger" reason="Never"/>
+  <disable_collisions link1="robotiq_arg2f_base_link" link2="right_inner_finger_pad" reason="Never"/>
+  <disable_collisions link1="left_outer_knuckle" link2="left_outer_finger" reason="Adjacent"/>
+  <disable_collisions link1="left_outer_knuckle" link2="left_inner_knuckle" reason="Never"/>
+  <disable_collisions link1="left_outer_knuckle" link2="left_inner_finger" reason="Never"/>
+  <disable_collisions link1="left_outer_knuckle" link2="left_inner_finger_pad" reason="Never"/>
+  <disable_collisions link1="left_outer_knuckle" link2="right_outer_knuckle" reason="Never"/>
+  <disable_collisions link1="left_outer_knuckle" link2="right_outer_finger" reason="Never"/>
+  <disable_collisions link1="left_outer_knuckle" link2="right_inner_knuckle" reason="Never"/>
+  <disable_collisions link1="left_outer_knuckle" link2="right_inner_finger" reason="Never"/>
+  <disable_collisions link1="left_outer_knuckle" link2="right_inner_finger_pad" reason="Never"/>
+  <disable_collisions link1="left_outer_finger" link2="left_inner_knuckle" reason="Never"/>
+  <disable_collisions link1="left_outer_finger" link2="left_inner_finger" reason="Adjacent"/>
+  <disable_collisions link1="left_outer_finger" link2="left_inner_finger_pad" reason="Never"/>
+  <disable_collisions link1="left_outer_finger" link2="right_outer_knuckle" reason="Never"/>
+  <disable_collisions link1="left_outer_finger" link2="right_outer_finger" reason="Never"/>
+  <disable_collisions link1="left_outer_finger" link2="right_inner_knuckle" reason="Never"/>
+  <disable_collisions link1="left_outer_finger" link2="right_inner_finger" reason="Never"/>
+  <disable_collisions link1="left_outer_finger" link2="right_inner_finger_pad" reason="Never"/>
+  <disable_collisions link1="left_inner_knuckle" link2="left_inner_finger" reason="Default"/>
+  <disable_collisions link1="left_inner_knuckle" link2="left_inner_finger_pad" reason="Never"/>
+  <disable_collisions link1="left_inner_knuckle" link2="right_outer_knuckle" reason="Never"/>
+  <disable_collisions link1="left_inner_knuckle" link2="right_outer_finger" reason="Never"/>
+  <disable_collisions link1="left_inner_knuckle" link2="right_inner_knuckle" reason="Never"/>
+  <disable_collisions link1="left_inner_knuckle" link2="right_inner_finger" reason="Never"/>
+  <disable_collisions link1="left_inner_knuckle" link2="right_inner_finger_pad" reason="Never"/>
+  <disable_collisions link1="left_inner_finger" link2="left_inner_finger_pad" reason="Adjacent"/>
+  <disable_collisions link1="left_inner_finger" link2="right_outer_knuckle" reason="Never"/>
+  <disable_collisions link1="left_inner_finger" link2="right_outer_finger" reason="Never"/>
+  <disable_collisions link1="left_inner_finger" link2="right_inner_knuckle" reason="Never"/>
+  <disable_collisions link1="left_inner_finger" link2="right_inner_finger" reason="Never"/>
+  <disable_collisions link1="left_inner_finger" link2="right_inner_finger_pad" reason="Never"/>
+  <disable_collisions link1="left_inner_finger_pad" link2="right_outer_knuckle" reason="Never"/>
+  <disable_collisions link1="left_inner_finger_pad" link2="right_outer_finger" reason="Never"/>
+  <disable_collisions link1="left_inner_finger_pad" link2="right_inner_knuckle" reason="Never"/>
+  <disable_collisions link1="left_inner_finger_pad" link2="right_inner_finger" reason="Never"/>
+  <disable_collisions link1="left_inner_finger_pad" link2="right_inner_finger_pad" reason="Never"/>
+  <disable_collisions link1="right_outer_knuckle" link2="right_outer_finger" reason="Adjacent"/>
+  <disable_collisions link1="right_outer_knuckle" link2="right_inner_knuckle" reason="Never"/>
+  <disable_collisions link1="right_outer_knuckle" link2="right_inner_finger" reason="Never"/>
+  <disable_collisions link1="right_outer_knuckle" link2="right_inner_finger_pad" reason="Never"/>
+  <disable_collisions link1="right_outer_finger" link2="right_inner_knuckle" reason="Never"/>
+  <disable_collisions link1="right_outer_finger" link2="right_inner_finger" reason="Adjacent"/>
+  <disable_collisions link1="right_outer_finger" link2="right_inner_finger_pad" reason="Never"/>
+  <disable_collisions link1="right_inner_knuckle" link2="right_inner_finger" reason="Default"/>
+  <disable_collisions link1="right_inner_knuckle" link2="right_inner_finger_pad" reason="Never"/>
+  <disable_collisions link1="right_inner_finger" link2="right_inner_finger_pad" reason="Adjacent"/>
+
+  <!-- ── Gripper ↔ arm wrist links (kinematically can never collide) ────── -->
+  <disable_collisions link1="robotiq_arg2f_base_link" link2="wrist_1_link" reason="Never"/>
+  <disable_collisions link1="robotiq_arg2f_base_link" link2="wrist_2_link" reason="Never"/>
+  <disable_collisions link1="robotiq_arg2f_base_link" link2="wrist_3_link" reason="Adjacent"/>
+  <disable_collisions link1="left_outer_knuckle" link2="wrist_1_link" reason="Never"/>
+  <disable_collisions link1="left_outer_knuckle" link2="wrist_2_link" reason="Never"/>
+  <disable_collisions link1="left_outer_knuckle" link2="wrist_3_link" reason="Never"/>
+  <disable_collisions link1="left_outer_finger" link2="wrist_1_link" reason="Never"/>
+  <disable_collisions link1="left_outer_finger" link2="wrist_2_link" reason="Never"/>
+  <disable_collisions link1="left_outer_finger" link2="wrist_3_link" reason="Never"/>
+  <disable_collisions link1="left_inner_knuckle" link2="wrist_1_link" reason="Never"/>
+  <disable_collisions link1="left_inner_knuckle" link2="wrist_2_link" reason="Never"/>
+  <disable_collisions link1="left_inner_knuckle" link2="wrist_3_link" reason="Never"/>
+  <disable_collisions link1="left_inner_finger" link2="wrist_1_link" reason="Never"/>
+  <disable_collisions link1="left_inner_finger" link2="wrist_2_link" reason="Never"/>
+  <disable_collisions link1="left_inner_finger" link2="wrist_3_link" reason="Never"/>
+  <disable_collisions link1="left_inner_finger_pad" link2="wrist_1_link" reason="Never"/>
+  <disable_collisions link1="left_inner_finger_pad" link2="wrist_2_link" reason="Never"/>
+  <disable_collisions link1="left_inner_finger_pad" link2="wrist_3_link" reason="Never"/>
+  <disable_collisions link1="right_outer_knuckle" link2="wrist_1_link" reason="Never"/>
+  <disable_collisions link1="right_outer_knuckle" link2="wrist_2_link" reason="Never"/>
+  <disable_collisions link1="right_outer_knuckle" link2="wrist_3_link" reason="Never"/>
+  <disable_collisions link1="right_outer_finger" link2="wrist_1_link" reason="Never"/>
+  <disable_collisions link1="right_outer_finger" link2="wrist_2_link" reason="Never"/>
+  <disable_collisions link1="right_outer_finger" link2="wrist_3_link" reason="Never"/>
+  <disable_collisions link1="right_inner_knuckle" link2="wrist_1_link" reason="Never"/>
+  <disable_collisions link1="right_inner_knuckle" link2="wrist_2_link" reason="Never"/>
+  <disable_collisions link1="right_inner_knuckle" link2="wrist_3_link" reason="Never"/>
+  <disable_collisions link1="right_inner_finger" link2="wrist_1_link" reason="Never"/>
+  <disable_collisions link1="right_inner_finger" link2="wrist_2_link" reason="Never"/>
+  <disable_collisions link1="right_inner_finger" link2="wrist_3_link" reason="Never"/>
+  <disable_collisions link1="right_inner_finger_pad" link2="wrist_1_link" reason="Never"/>
+  <disable_collisions link1="right_inner_finger_pad" link2="wrist_2_link" reason="Never"/>
+  <disable_collisions link1="right_inner_finger_pad" link2="wrist_3_link" reason="Never"/>
+
+</robot>
