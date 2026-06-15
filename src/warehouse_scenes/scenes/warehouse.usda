@@ -7,8 +7,8 @@
                 double radius = 5
             }
             dictionary Perspective = {
-                double3 position = (1.3029794211271162, -24.72385447663305, 5.611887578910289)
-                double3 target = (5.310077471053909, -10.599490466234561, 1.759143907520171)
+                double3 position = (5.289777413736043, -10.671044841849287, 1.7786620017583923)
+                double3 target = (5.310077471053909, -10.599490466234561, 1.7591439075201705)
             }
             dictionary Right = {
                 double3 position = (0, -5, 0)
@@ -343,6 +343,10 @@ def Xform "World"
 
         over "ur10e_robotiq2f_140"
         {
+            string isaac:namespace (
+                displayName = "Namespace"
+                doc = "Namespace of the prim in Isaac Sim"
+            )
             quatd xformOp:orient = (1, 0, 0, 0)
             double3 xformOp:scale = (1, 1, 1)
             double3 xformOp:translate = (-0.1985188804048867, 0.019631413215975613, 0.014069014836231741)
@@ -411,10 +415,213 @@ def Xform "World"
                     float verticalAperture = 2.15
                     float verticalApertureOffset = 0
                     token visibility = "inherited"
-                    double3 xformOp:rotateXYZ = (-172.41220092773438, 11.373298645019531, -111.3011474609375)
+                    double3 xformOp:rotateXYZ = (180, 0, 0)
                     double3 xformOp:scale = (1, 1, 1)
-                    double3 xformOp:translate = (0.045157703056857734, 0.21600497222529302, -1.180935444432344)
+                    double3 xformOp:translate = (0, -0.1, -0.1)
                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                }
+
+                def OmniGraph "wrist_camera"
+                {
+                    token evaluationMode = "Automatic"
+                    token evaluator:type = "execution"
+                    token fabricCacheBacking = "StageWithoutHistory"
+                    int2 fileFormatVersion = (1, 9)
+                    token pipelineStage = "pipelineStageSimulation"
+
+                    def OmniGraphNode "OnPlaybackTick"
+                    {
+                        token node:type = "omni.graph.action.OnPlaybackTick"
+                        int node:typeVersion = 2
+                        custom double outputs:deltaSeconds
+                        custom double outputs:frame
+                        custom uint outputs:tick (
+                            customData = {
+                                bool isExecution = 1
+                            }
+                        )
+                        custom double outputs:time
+                    }
+
+                    def OmniGraphNode "CameraInfoPublish"
+                    {
+                        custom uint64 inputs:context
+                        prepend uint64 inputs:context.connect = </World/ur10e_robotiq2f_140_ROS/ur10e_robotiq2f_140/wrist_3_link/wrist_camera/Context.outputs:context>
+                        custom bool inputs:enabled
+                        custom uint inputs:execIn (
+                            customData = {
+                                bool isExecution = 1
+                            }
+                        )
+                        prepend uint inputs:execIn.connect = </World/ur10e_robotiq2f_140_ROS/ur10e_robotiq2f_140/wrist_3_link/wrist_camera/RenderProduct.outputs:execOut>
+                        custom string inputs:frameId = "sim_camera"
+                        custom string inputs:frameIdRight
+                        custom uint inputs:frameSkipCount
+                        custom string inputs:nodeNamespace = "wrist"
+                        custom string inputs:qosProfile
+                        custom uint64 inputs:queueSize
+                        custom token inputs:renderProductPath
+                        prepend token inputs:renderProductPath.connect = </World/ur10e_robotiq2f_140_ROS/ur10e_robotiq2f_140/wrist_3_link/wrist_camera/RenderProduct.outputs:renderProductPath>
+                        custom token inputs:renderProductPathRight
+                        custom bool inputs:resetSimulationTimeOnStop = 1
+                        custom string inputs:topicName = "camera_info"
+                        custom string inputs:topicNameRight
+                        custom bool inputs:useSystemTime
+                        token node:type = "isaacsim.ros2.bridge.ROS2CameraInfoHelper"
+                        int node:typeVersion = 1
+                    }
+
+                    def OmniGraphNode "RenderProduct"
+                    {
+                        custom rel inputs:cameraPrim = </World/ur10e_robotiq2f_140_ROS/ur10e_robotiq2f_140/wrist_3_link/wrist_rgbd_camera> (
+                            customData = {
+                                dictionary omni = {
+                                    dictionary graph = {
+                                        string relType = "target"
+                                    }
+                                }
+                            }
+                        )
+                        custom bool inputs:enabled
+                        custom uint inputs:execIn (
+                            customData = {
+                                bool isExecution = 1
+                            }
+                        )
+                        prepend uint inputs:execIn.connect = </World/ur10e_robotiq2f_140_ROS/ur10e_robotiq2f_140/wrist_3_link/wrist_camera/RunOnce.outputs:step>
+                        custom uint inputs:height
+                        custom uint inputs:width
+                        token node:type = "isaacsim.core.nodes.IsaacCreateRenderProduct"
+                        int node:typeVersion = 2
+                        custom uint outputs:execOut (
+                            customData = {
+                                bool isExecution = 1
+                            }
+                        )
+                        custom token outputs:renderProductPath
+                    }
+
+                    def OmniGraphNode "RunOnce"
+                    {
+                        custom uint inputs:execIn (
+                            customData = {
+                                bool isExecution = 1
+                            }
+                        )
+                        prepend uint inputs:execIn.connect = </World/ur10e_robotiq2f_140_ROS/ur10e_robotiq2f_140/wrist_3_link/wrist_camera/OnPlaybackTick.outputs:tick>
+                        token node:type = "isaacsim.core.nodes.OgnIsaacRunOneSimulationFrame"
+                        int node:typeVersion = 1
+                        custom uint outputs:step (
+                            customData = {
+                                bool isExecution = 1
+                            }
+                        )
+                    }
+
+                    def OmniGraphNode "Context"
+                    {
+                        custom uchar inputs:domain_id
+                        custom bool inputs:useDomainIDEnvVar
+                        token node:type = "isaacsim.ros2.bridge.ROS2Context"
+                        int node:typeVersion = 2
+                        custom uint64 outputs:context
+                    }
+
+                    def OmniGraphNode "RGBPublish"
+                    {
+                        custom uint64 inputs:context
+                        prepend uint64 inputs:context.connect = </World/ur10e_robotiq2f_140_ROS/ur10e_robotiq2f_140/wrist_3_link/wrist_camera/Context.outputs:context>
+                        custom bool inputs:enabled
+                        custom bool inputs:enableSemanticLabels
+                        custom uint inputs:execIn (
+                            customData = {
+                                bool isExecution = 1
+                            }
+                        )
+                        prepend uint inputs:execIn.connect = </World/ur10e_robotiq2f_140_ROS/ur10e_robotiq2f_140/wrist_3_link/wrist_camera/RenderProduct.outputs:execOut>
+                        custom string inputs:frameId = "sim_camera"
+                        custom uint inputs:frameSkipCount
+                        custom string inputs:nodeNamespace = "wrist"
+                        custom string inputs:qosProfile
+                        custom uint64 inputs:queueSize
+                        custom token inputs:renderProductPath
+                        prepend token inputs:renderProductPath.connect = </World/ur10e_robotiq2f_140_ROS/ur10e_robotiq2f_140/wrist_3_link/wrist_camera/RenderProduct.outputs:renderProductPath>
+                        custom bool inputs:resetSimulationTimeOnStop = 1
+                        custom string inputs:semanticLabelsTopicName
+                        custom float2 inputs:stereoOffset
+                        custom string inputs:topicName = "/rgb"
+                        custom token inputs:type = "rgb" (
+                            allowedTokens = ["rgb", "depth", "depth_pcl", "instance_segmentation", "semantic_segmentation", "bbox_2d_tight", "bbox_2d_loose", "bbox_3d"]
+                        )
+                        custom bool inputs:useSystemTime
+                        custom token inputs:viewport
+                        token node:type = "isaacsim.ros2.bridge.ROS2CameraHelper"
+                        int node:typeVersion = 2
+                    }
+
+                    def OmniGraphNode "DepthPublish"
+                    {
+                        custom uint64 inputs:context
+                        prepend uint64 inputs:context.connect = </World/ur10e_robotiq2f_140_ROS/ur10e_robotiq2f_140/wrist_3_link/wrist_camera/Context.outputs:context>
+                        custom bool inputs:enabled
+                        custom bool inputs:enableSemanticLabels
+                        custom uint inputs:execIn (
+                            customData = {
+                                bool isExecution = 1
+                            }
+                        )
+                        prepend uint inputs:execIn.connect = </World/ur10e_robotiq2f_140_ROS/ur10e_robotiq2f_140/wrist_3_link/wrist_camera/RenderProduct.outputs:execOut>
+                        custom string inputs:frameId = "sim_camera"
+                        custom uint inputs:frameSkipCount
+                        custom string inputs:nodeNamespace = "wrist"
+                        custom string inputs:qosProfile
+                        custom uint64 inputs:queueSize
+                        custom token inputs:renderProductPath
+                        prepend token inputs:renderProductPath.connect = </World/ur10e_robotiq2f_140_ROS/ur10e_robotiq2f_140/wrist_3_link/wrist_camera/RenderProduct.outputs:renderProductPath>
+                        custom bool inputs:resetSimulationTimeOnStop = 1
+                        custom string inputs:semanticLabelsTopicName
+                        custom float2 inputs:stereoOffset
+                        custom string inputs:topicName = "/depth"
+                        custom token inputs:type = "depth" (
+                            allowedTokens = ["rgb", "depth", "depth_pcl", "instance_segmentation", "semantic_segmentation", "bbox_2d_tight", "bbox_2d_loose", "bbox_3d"]
+                        )
+                        custom bool inputs:useSystemTime
+                        custom token inputs:viewport
+                        token node:type = "isaacsim.ros2.bridge.ROS2CameraHelper"
+                        int node:typeVersion = 2
+                    }
+
+                    def OmniGraphNode "DepthPclPublish"
+                    {
+                        custom uint64 inputs:context
+                        prepend uint64 inputs:context.connect = </World/ur10e_robotiq2f_140_ROS/ur10e_robotiq2f_140/wrist_3_link/wrist_camera/Context.outputs:context>
+                        custom bool inputs:enabled
+                        custom bool inputs:enableSemanticLabels
+                        custom uint inputs:execIn (
+                            customData = {
+                                bool isExecution = 1
+                            }
+                        )
+                        prepend uint inputs:execIn.connect = </World/ur10e_robotiq2f_140_ROS/ur10e_robotiq2f_140/wrist_3_link/wrist_camera/RenderProduct.outputs:execOut>
+                        custom string inputs:frameId = "sim_camera"
+                        custom uint inputs:frameSkipCount
+                        custom string inputs:nodeNamespace = "wrist"
+                        custom string inputs:qosProfile
+                        custom uint64 inputs:queueSize
+                        custom token inputs:renderProductPath
+                        prepend token inputs:renderProductPath.connect = </World/ur10e_robotiq2f_140_ROS/ur10e_robotiq2f_140/wrist_3_link/wrist_camera/RenderProduct.outputs:renderProductPath>
+                        custom bool inputs:resetSimulationTimeOnStop = 1
+                        custom string inputs:semanticLabelsTopicName
+                        custom float2 inputs:stereoOffset
+                        custom string inputs:topicName = "/depth_pcl"
+                        custom token inputs:type = "depth_pcl" (
+                            allowedTokens = ["rgb", "depth", "depth_pcl", "instance_segmentation", "semantic_segmentation", "bbox_2d_tight", "bbox_2d_loose", "bbox_3d"]
+                        )
+                        custom bool inputs:useSystemTime
+                        custom token inputs:viewport
+                        token node:type = "isaacsim.ros2.bridge.ROS2CameraHelper"
+                        int node:typeVersion = 2
+                    }
                 }
             }
 
@@ -644,156 +851,6 @@ def Xform "World"
                 point3f physics:localPos1 = (-1.9753803e-9, 0, -2.8017966e-9)
                 quatf physics:localRot0 = (1, 0, 0, 0)
                 quatf physics:localRot1 = (1, 0, 0, 0)
-            }
-        }
-
-        def OmniGraph "wrist_camera_graph"
-        {
-            token evaluationMode = "Automatic"
-            token evaluator:type = "execution"
-            token fabricCacheBacking = "Shared"
-            int2 fileFormatVersion = (1, 9)
-            token pipelineStage = "pipelineStagePostRender"
-
-            def OmniGraphNode "on_playback_tick" (
-                apiSchemas = ["NodeGraphNodeAPI"]
-            )
-            {
-                token node:type = "omni.graph.action.OnPlaybackTick"
-                int node:typeVersion = 2
-                custom double outputs:deltaSeconds
-                custom double outputs:frame
-                custom uint outputs:tick (
-                    customData = {
-                        bool isExecution = 1
-                    }
-                )
-                custom double outputs:time
-            }
-
-            def OmniGraphNode "ros2_context" (
-                apiSchemas = ["NodeGraphNodeAPI"]
-            )
-            {
-                custom uchar inputs:domain_id
-                custom bool inputs:useDomainIDEnvVar
-                token node:type = "isaacsim.ros2.bridge.ROS2Context"
-                int node:typeVersion = 2
-                custom uint64 outputs:context
-            }
-
-            def OmniGraphNode "ros2_camera_helper_rgb" (
-                apiSchemas = ["NodeGraphNodeAPI"]
-            )
-            {
-                custom uint64 inputs:context
-                uint64 inputs:context.connect = </World/ur10e_robotiq2f_140_ROS/wrist_camera_graph/ros2_context.outputs:context>
-                custom bool inputs:enabled
-                custom bool inputs:enableSemanticLabels
-                custom uint inputs:execIn (
-                    customData = {
-                        bool isExecution = 1
-                    }
-                )
-                uint inputs:execIn.connect = </World/ur10e_robotiq2f_140_ROS/wrist_camera_graph/on_playback_tick.outputs:tick>
-                custom string inputs:frameId = "wrist_camera_frame"
-                custom uint inputs:frameSkipCount
-                custom string inputs:nodeNamespace = ""
-                custom string inputs:qosProfile
-                custom uint64 inputs:queueSize = 1
-                custom token inputs:renderProductPath = "/Render/OmniverseKit/HydraTextures/Replicator_28"
-                custom bool inputs:resetSimulationTimeOnStop = 0
-                custom string inputs:semanticLabelsTopicName
-                custom float2 inputs:stereoOffset
-                custom string inputs:topicName = "wrist_camera/color/image_raw"
-                custom token inputs:type = "rgb" (
-                    allowedTokens = ["rgb", "depth", "depth_pcl", "instance_segmentation", "semantic_segmentation", "bbox_2d_tight", "bbox_2d_loose", "bbox_3d"]
-                )
-                custom bool inputs:useSystemTime
-                custom token inputs:viewport
-                token node:type = "isaacsim.ros2.bridge.ROS2CameraHelper"
-                int node:typeVersion = 1
-                custom uint outputs:execOut (
-                    customData = {
-                        bool isExecution = 1
-                    }
-                )
-            }
-
-            def OmniGraphNode "ros2_camera_helper_depth" (
-                apiSchemas = ["NodeGraphNodeAPI"]
-            )
-            {
-                custom uint64 inputs:context
-                uint64 inputs:context.connect = </World/ur10e_robotiq2f_140_ROS/wrist_camera_graph/ros2_context.outputs:context>
-                custom bool inputs:enabled
-                custom bool inputs:enableSemanticLabels
-                custom uint inputs:execIn (
-                    customData = {
-                        bool isExecution = 1
-                    }
-                )
-                uint inputs:execIn.connect = </World/ur10e_robotiq2f_140_ROS/wrist_camera_graph/ros2_camera_helper_rgb.outputs:execOut>
-                custom string inputs:frameId = "wrist_camera_frame"
-                custom uint inputs:frameSkipCount
-                custom string inputs:nodeNamespace = ""
-                custom string inputs:qosProfile
-                custom uint64 inputs:queueSize = 1
-                custom token inputs:renderProductPath = "/Render/OmniverseKit/HydraTextures/Replicator_29"
-                custom bool inputs:resetSimulationTimeOnStop = 0
-                custom string inputs:semanticLabelsTopicName
-                custom float2 inputs:stereoOffset
-                custom string inputs:topicName = "wrist_camera/depth/image_rect_raw"
-                custom token inputs:type = "depth" (
-                    allowedTokens = ["rgb", "depth", "depth_pcl", "instance_segmentation", "semantic_segmentation", "bbox_2d_tight", "bbox_2d_loose", "bbox_3d"]
-                )
-                custom bool inputs:useSystemTime
-                custom token inputs:viewport
-                token node:type = "isaacsim.ros2.bridge.ROS2CameraHelper"
-                int node:typeVersion = 1
-                custom uint outputs:execOut (
-                    customData = {
-                        bool isExecution = 1
-                    }
-                )
-            }
-
-            def OmniGraphNode "ros2_camera_helper_info" (
-                apiSchemas = ["NodeGraphNodeAPI"]
-            )
-            {
-                custom uint64 inputs:context
-                uint64 inputs:context.connect = </World/ur10e_robotiq2f_140_ROS/wrist_camera_graph/ros2_context.outputs:context>
-                custom bool inputs:enabled
-                custom bool inputs:enableSemanticLabels
-                custom uint inputs:execIn (
-                    customData = {
-                        bool isExecution = 1
-                    }
-                )
-                uint inputs:execIn.connect = </World/ur10e_robotiq2f_140_ROS/wrist_camera_graph/ros2_camera_helper_depth.outputs:execOut>
-                custom string inputs:frameId = "wrist_camera_frame"
-                custom uint inputs:frameSkipCount
-                custom string inputs:nodeNamespace = ""
-                custom string inputs:qosProfile
-                custom uint64 inputs:queueSize = 1
-                custom token inputs:renderProductPath = "/Render/OmniverseKit/HydraTextures/Replicator_28"
-                custom bool inputs:resetSimulationTimeOnStop = 0
-                custom string inputs:semanticLabelsTopicName
-                custom float2 inputs:stereoOffset
-                custom string inputs:topicName = "wrist_camera/color/camera_info"
-                custom token inputs:type = "camera_info" (
-                    allowedTokens = ["rgb", "depth", "depth_pcl", "instance_segmentation", "semantic_segmentation", "bbox_2d_tight", "bbox_2d_loose", "bbox_3d"]
-                )
-                custom bool inputs:useSystemTime
-                custom token inputs:viewport
-                token node:type = "isaacsim.ros2.bridge.ROS2CameraHelper"
-                int node:typeVersion = 1
-                custom uint outputs:execOut (
-                    customData = {
-                        bool isExecution = 1
-                    }
-                )
             }
         }
     }
@@ -5612,6 +5669,132 @@ def "Render" (
                 custom bool overrideClipRange = 0
                 uniform int2 resolution = (1280, 720)
             }
+
+            def RenderProduct "Replicator_78" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </World/iw_hub_ROS/chassis/front_hawk/right/camera_right>
+                custom string ogPostProcessPath = "/Render/OmniverseKit/HydraTextures/Replicator_78/PostRender"
+                bool omni:rtx:material:db:syncLoads = 1
+                bool omni:rtx:rt:ecoMode:enabled = 0
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                rel orderedVars = [
+                    </Render/Vars/LdrColorSD>,
+                    </Render/Vars/LdrColor>,
+                ]
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1920, 1200)
+            }
+
+            def RenderProduct "Replicator_79" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </World/iw_hub_ROS/chassis/front_hawk/left/camera_left>
+                custom string ogPostProcessPath = "/Render/OmniverseKit/HydraTextures/Replicator_79/PostRender"
+                bool omni:rtx:material:db:syncLoads = 1
+                bool omni:rtx:rt:ecoMode:enabled = 0
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                rel orderedVars = [
+                    </Render/Vars/LdrColorSD>,
+                    </Render/Vars/LdrColor>,
+                ]
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1920, 1200)
+            }
+
+            def RenderProduct "Replicator_80" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </World/iw_hub_ROS/chassis/Lidar_Front/RPLidar_S2E>
+                custom string ogPostProcessPath = "/Render/OmniverseKit/HydraTextures/Replicator_80/PostRender"
+                bool omni:rtx:material:db:syncLoads = 1
+                bool omni:rtx:rt:ecoMode:enabled = 0
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                rel orderedVars = [
+                    </Render/Vars/GenericModelOutput>,
+                    </Render/Vars/RtxSensorMetadata>,
+                ]
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1280, 720)
+            }
+
+            def RenderProduct "Replicator_81" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </World/iw_hub_ROS/chassis/Lidar_Rear/RPLidar_S2E>
+                custom string ogPostProcessPath = "/Render/OmniverseKit/HydraTextures/Replicator_81/PostRender"
+                bool omni:rtx:material:db:syncLoads = 1
+                bool omni:rtx:rt:ecoMode:enabled = 0
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                rel orderedVars = [
+                    </Render/Vars/GenericModelOutput>,
+                    </Render/Vars/RtxSensorMetadata>,
+                ]
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1280, 720)
+            }
+
+            def RenderProduct "Replicator_82" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </World/ur10e_robotiq2f_140_ROS/ur10e_robotiq2f_140/wrist_3_link/wrist_rgbd_camera>
+                bool omni:rtx:material:db:syncLoads = 1
+                bool omni:rtx:rt:ecoMode:enabled
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                rel orderedVars = </Render/Vars/LdrColor>
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1280, 720)
+            }
+
+            def RenderProduct "Replicator_83" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </World/ur10e_robotiq2f_140_ROS/ur10e_robotiq2f_140/wrist_3_link/wrist_rgbd_camera>
+                bool omni:rtx:material:db:syncLoads = 1
+                bool omni:rtx:rt:ecoMode:enabled
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                rel orderedVars = </Render/Vars/LdrColor>
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1280, 720)
+            }
+
+            def RenderProduct "Replicator_84" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </World/ur10e_robotiq2f_140_ROS/ur10e_robotiq2f_140/wrist_3_link/wrist_rgbd_camera>
+                custom string ogPostProcessPath = "/Render/OmniverseKit/HydraTextures/Replicator_84/PostRender"
+                bool omni:rtx:material:db:syncLoads = 1
+                bool omni:rtx:rt:ecoMode:enabled = 0
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                rel orderedVars = [
+                    </Render/Vars/DistanceToImagePlaneSD>,
+                    </Render/Vars/LdrColorSD>,
+                    </Render/Vars/LdrColor>,
+                ]
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1280, 720)
+            }
         }
     }
 
@@ -5701,6 +5884,13 @@ def "Render" (
             </Render/OmniverseKit/HydraTextures/Replicator_75>,
             </Render/OmniverseKit/HydraTextures/Replicator_76>,
             </Render/OmniverseKit/HydraTextures/Replicator_77>,
+            </Render/OmniverseKit/HydraTextures/Replicator_78>,
+            </Render/OmniverseKit/HydraTextures/Replicator_79>,
+            </Render/OmniverseKit/HydraTextures/Replicator_80>,
+            </Render/OmniverseKit/HydraTextures/Replicator_81>,
+            </Render/OmniverseKit/HydraTextures/Replicator_82>,
+            </Render/OmniverseKit/HydraTextures/Replicator_83>,
+            </Render/OmniverseKit/HydraTextures/Replicator_84>,
         ]
     }
 
@@ -5723,5 +5913,9 @@ def "Render" (
             uniform string sourceName = "distance_to_camera"
         }
     }
+}
+
+def "Graph"
+{
 }
 
