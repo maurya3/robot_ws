@@ -7,8 +7,8 @@
                 double radius = 5
             }
             dictionary Perspective = {
-                double3 position = (5.289777413736043, -10.671044841849287, 1.7786620017583923)
-                double3 target = (5.310077471053909, -10.599490466234561, 1.7591439075201705)
+                double3 position = (12.86330144752526, -12.337557153024001, 6.07117064077637)
+                double3 target = (18.143420295367555, -12.603953164052959, 1.9844301878170691)
             }
             dictionary Right = {
                 double3 position = (0, -5, 0)
@@ -197,9 +197,9 @@ def Xform "World"
 
             over "Cylinder"
             {
-                float physics:dynamicFriction = 1.2
+                float physics:dynamicFriction = 2.0
                 rel physics:simulationOwner
-                float physics:staticFriction = 1.2
+                float physics:staticFriction = 2.0
             }
         }
 
@@ -209,9 +209,9 @@ def Xform "World"
 
             over "Cylinder"
             {
-                float physics:dynamicFriction = 1.2
+                float physics:dynamicFriction = 2.0
                 rel physics:simulationOwner
-                float physics:staticFriction = 1.2
+                float physics:staticFriction = 2.0
             }
         }
 
@@ -3458,6 +3458,11 @@ def Xform "World"
 
                 over "container_h20"
                 {
+                    float3 xformOp:rotateXYZ = (0, 0, 90)
+                    float3 xformOp:scale = (1.2, 1.2, 1)
+                    double3 xformOp:translate = (0.6246234939846502, 0.024771996396331986, 0.9925656570552239)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale", "xformOp:scale:unitsResolve"]
+
                     over "container_h20_inst"
                     {
                         over "colliders"
@@ -4221,6 +4226,399 @@ def Xform "World"
                     }
                 }
             }
+        }
+    }
+
+    def Xform "TableItems" (
+        kind = "group"
+    )
+    {
+        float3 xformOp:rotateXYZ = (0, 0, 0)
+        float3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0, 0, 0)
+        float3 xformOp:translate:pivot = (19.341446, -13.288654, 1.0998482)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:translate:pivot", "xformOp:rotateXYZ", "xformOp:scale", "!invert!xformOp:translate:pivot"]
+
+        def "_03_cracker_box" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/003_cracker_box.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (0.34313944, 0.9936327, -0.88021463)
+            vector3f physics:velocity = (-0.0006358443, -0.0022241552, -0.0012791972)
+            quatf xformOp:orient = (0.70710677, -0.70710677, 0, 0)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.235759261867397, -12.67420876405787, 1.1315694796327374)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_03_cracker_box_01" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/003_cracker_box.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (0.9332647, -0.30554307, 2.8654263)
+            vector3f physics:velocity = (-0.0013164891, -0.000055198336, -0.00093223335)
+            quatf xformOp:orient = (0.6978794, 0.7161726, -0.006590799, -0.004213331)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.27128791809082, -13.89266300201416, 1.0997282266616821)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_04_sugar_box" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/004_sugar_box.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (-0.55595577, -0.6313434, -4.885314)
+            vector3f physics:velocity = (-0.010272911, -0.0031182533, -0.0011662291)
+            quatf xformOp:orient = (0.7260532, 0.68763316, -0.0026898747, 0.00038833666)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.31774139404297, -13.100665092468262, 1.0821850299835205)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_04_sugar_box_01" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/004_sugar_box.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (0.05444515, -0.65145105, -4.682576)
+            vector3f physics:velocity = (-0.010141306, -0.004729497, -0.0015760285)
+            quatf xformOp:orient = (0.726051, 0.68763727, -0.0017084365, 0.0014237976)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.129796981811523, -13.7600679397583, 1.0829130411148071)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_05_tomato_soup_can" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/005_tomato_soup_can.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (2.5532649, 2.0944803, 1.1820849)
+            vector3f physics:velocity = (-0.0037090178, -0.0061820936, -0.0013944185)
+            quatf xformOp:orient = (0.51159066, 0.48891577, 0.50048643, 0.49874812)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.154367446899414, -12.924633026123047, 1.0451351404190063)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_05_tomato_soup_can_01" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/005_tomato_soup_can.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (5.4757056, -2.5033169, -1.8262588)
+            vector3f physics:velocity = (-0.007926216, -0.0031711315, -0.0015357991)
+            quatf xformOp:orient = (0.71072, 0.70338464, 0.010950838, 0.0026795545)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.229982376098633, -13.653523445129395, 1.0452444553375244)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_05_tomato_soup_can_02" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/005_tomato_soup_can.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (-11.509026, 3.9634209, 5.788699)
+            vector3f physics:velocity = (-0.00020181552, 0.024270486, -0.002864277)
+            quatf xformOp:orient = (0.71526945, 0.6984174, 0.02383058, 0.0059023015)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.12846565246582, -13.440705299377441, 1.0454602241516113)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_06_mustard_bottle" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/006_mustard_bottle.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (0.41853043, 0.7680127, 14.66814)
+            vector3f physics:velocity = (0.0074755396, -0.0010560071, -0.0008731061)
+            quatf xformOp:orient = (-0.7068865, 0.7072745, -0.0067641325, 0.0053430446)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.452646255493164, -13.503874778747559, 1.0917019844055176)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_06_mustard_bottle_01" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/006_mustard_bottle.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (0.5147736, -1.5750505, 0.5372398)
+            vector3f physics:velocity = (-0.012882942, -0.005512941, -0.0020496459)
+            quatf xformOp:orient = (-0.7069184, 0.70729434, -0.0006306623, -0.0008083714)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.233028411865234, -13.305091857910156, 1.0920411348342896)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_06_mustard_bottle_02" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/006_mustard_bottle.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (0.27570394, -0.025699625, 3.5013492)
+            vector3f physics:velocity = (-0.00040335336, 0.0018990819, -0.00072396884)
+            quatf xformOp:orient = (-0.70692074, 0.7072921, -0.0007371139, -0.0006846821)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.550193786621094, -12.8765869140625, 1.0911730527877808)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+    }
+
+    def Xform "TableItems_01" (
+        kind = "group"
+    )
+    {
+        float3 xformOp:rotateXYZ = (0, 0, 10.284633)
+        float3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0.11393529347298781, -2.2289166540683247, 0.03348851444200407)
+        float3 xformOp:translate:pivot = (19.341446, -13.288654, 1.0998482)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:translate:pivot", "xformOp:rotateXYZ", "xformOp:scale", "!invert!xformOp:translate:pivot"]
+
+        def "_03_cracker_box" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/003_cracker_box.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (0.34313944, 0.9936327, -0.88021463)
+            vector3f physics:velocity = (-0.0006358443, -0.0022241552, -0.0012791972)
+            quatf xformOp:orient = (0.70710677, -0.70710677, 0, 0)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.235759261867397, -12.67420876405787, 1.1315694796327374)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_03_cracker_box_01" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/003_cracker_box.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (0.9332647, -0.30554307, 2.8654263)
+            vector3f physics:velocity = (-0.0013164891, -0.000055198336, -0.00093223335)
+            quatf xformOp:orient = (0.6978794, 0.7161726, -0.006590799, -0.004213331)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.27128791809082, -13.89266300201416, 1.0997282266616821)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_04_sugar_box" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/004_sugar_box.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (-0.55595577, -0.6313434, -4.885314)
+            vector3f physics:velocity = (-0.010272911, -0.0031182533, -0.0011662291)
+            quatf xformOp:orient = (0.7260532, 0.68763316, -0.0026898747, 0.00038833666)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.31774139404297, -13.100665092468262, 1.0821850299835205)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_04_sugar_box_01" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/004_sugar_box.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (0.05444515, -0.65145105, -4.682576)
+            vector3f physics:velocity = (-0.010141306, -0.004729497, -0.0015760285)
+            quatf xformOp:orient = (0.726051, 0.68763727, -0.0017084365, 0.0014237976)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.129796981811523, -13.7600679397583, 1.0829130411148071)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_05_tomato_soup_can" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/005_tomato_soup_can.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (2.5532649, 2.0944803, 1.1820849)
+            vector3f physics:velocity = (-0.0037090178, -0.0061820936, -0.0013944185)
+            quatf xformOp:orient = (0.51159066, 0.48891577, 0.50048643, 0.49874812)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.154367446899414, -12.924633026123047, 1.0451351404190063)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_05_tomato_soup_can_01" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/005_tomato_soup_can.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (5.4757056, -2.5033169, -1.8262588)
+            vector3f physics:velocity = (-0.007926216, -0.0031711315, -0.0015357991)
+            quatf xformOp:orient = (0.71072, 0.70338464, 0.010950838, 0.0026795545)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.229982376098633, -13.653523445129395, 1.0452444553375244)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_05_tomato_soup_can_02" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/005_tomato_soup_can.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (-11.509026, 3.9634209, 5.788699)
+            vector3f physics:velocity = (-0.00020181552, 0.024270486, -0.002864277)
+            quatf xformOp:orient = (0.71526945, 0.6984174, 0.02383058, 0.0059023015)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.12846565246582, -13.440705299377441, 1.0454602241516113)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_06_mustard_bottle" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/006_mustard_bottle.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (0.41853043, 0.7680127, 14.66814)
+            vector3f physics:velocity = (0.0074755396, -0.0010560071, -0.0008731061)
+            quatf xformOp:orient = (-0.7068865, 0.7072745, -0.0067641325, 0.0053430446)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.452646255493164, -13.503874778747559, 1.0917019844055176)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_06_mustard_bottle_01" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/006_mustard_bottle.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (0.5147736, -1.5750505, 0.5372398)
+            vector3f physics:velocity = (-0.012882942, -0.005512941, -0.0020496459)
+            quatf xformOp:orient = (-0.7069184, 0.70729434, -0.0006306623, -0.0008083714)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.233028411865234, -13.305091857910156, 1.0920411348342896)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_06_mustard_bottle_02" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/006_mustard_bottle.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (0.27570394, -0.025699625, 3.5013492)
+            vector3f physics:velocity = (-0.00040335336, 0.0018990819, -0.00072396884)
+            quatf xformOp:orient = (-0.70692074, 0.7072921, -0.0007371139, -0.0006846821)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.550193786621094, -12.8765869140625, 1.0911730527877808)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+    }
+
+    def Xform "TableItems_02" (
+        kind = "group"
+    )
+    {
+        float3 xformOp:rotateXYZ = (0, 0, 181.62883)
+        float3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (0, 2.53205811943098, 0.03951727961774365)
+        float3 xformOp:translate:pivot = (19.341446, -13.288654, 1.0998482)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:translate:pivot", "xformOp:rotateXYZ", "xformOp:scale", "!invert!xformOp:translate:pivot"]
+
+        def "_03_cracker_box" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/003_cracker_box.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (0.34313944, 0.9936327, -0.88021463)
+            vector3f physics:velocity = (-0.0006358443, -0.0022241552, -0.0012791972)
+            quatf xformOp:orient = (0.70710677, -0.70710677, 0, 0)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.235759261867397, -12.67420876405787, 1.1315694796327374)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_03_cracker_box_01" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/003_cracker_box.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (0.9332647, -0.30554307, 2.8654263)
+            vector3f physics:velocity = (-0.0013164891, -0.000055198336, -0.00093223335)
+            quatf xformOp:orient = (0.6978794, 0.7161726, -0.006590799, -0.004213331)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.27128791809082, -13.89266300201416, 1.0997282266616821)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_04_sugar_box" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/004_sugar_box.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (-0.55595577, -0.6313434, -4.885314)
+            vector3f physics:velocity = (-0.010272911, -0.0031182533, -0.0011662291)
+            quatf xformOp:orient = (0.7260532, 0.68763316, -0.0026898747, 0.00038833666)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.31774139404297, -13.100665092468262, 1.0821850299835205)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_04_sugar_box_01" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/004_sugar_box.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (0.05444515, -0.65145105, -4.682576)
+            vector3f physics:velocity = (-0.010141306, -0.004729497, -0.0015760285)
+            quatf xformOp:orient = (0.726051, 0.68763727, -0.0017084365, 0.0014237976)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.129796981811523, -13.7600679397583, 1.0829130411148071)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_05_tomato_soup_can" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/005_tomato_soup_can.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (2.5532649, 2.0944803, 1.1820849)
+            vector3f physics:velocity = (-0.0037090178, -0.0061820936, -0.0013944185)
+            quatf xformOp:orient = (0.51159066, 0.48891577, 0.50048643, 0.49874812)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.154367446899414, -12.924633026123047, 1.0451351404190063)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_05_tomato_soup_can_01" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/005_tomato_soup_can.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (5.4757056, -2.5033169, -1.8262588)
+            vector3f physics:velocity = (-0.007926216, -0.0031711315, -0.0015357991)
+            quatf xformOp:orient = (0.71072, 0.70338464, 0.010950838, 0.0026795545)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.229982376098633, -13.653523445129395, 1.0452444553375244)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_05_tomato_soup_can_02" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/005_tomato_soup_can.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (-11.509026, 3.9634209, 5.788699)
+            vector3f physics:velocity = (-0.00020181552, 0.024270486, -0.002864277)
+            quatf xformOp:orient = (0.71526945, 0.6984174, 0.02383058, 0.0059023015)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.12846565246582, -13.440705299377441, 1.0454602241516113)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_06_mustard_bottle" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/006_mustard_bottle.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (0.41853043, 0.7680127, 14.66814)
+            vector3f physics:velocity = (0.0074755396, -0.0010560071, -0.0008731061)
+            quatf xformOp:orient = (-0.7068865, 0.7072745, -0.0067641325, 0.0053430446)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.452646255493164, -13.503874778747559, 1.0917019844055176)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_06_mustard_bottle_01" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/006_mustard_bottle.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (0.5147736, -1.5750505, 0.5372398)
+            vector3f physics:velocity = (-0.012882942, -0.005512941, -0.0020496459)
+            quatf xformOp:orient = (-0.7069184, 0.70729434, -0.0006306623, -0.0008083714)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.233028411865234, -13.305091857910156, 1.0920411348342896)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def "_06_mustard_bottle_02" (
+            prepend payload = @https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Props/YCB/Axis_Aligned_Physics/006_mustard_bottle.usd@
+        )
+        {
+            vector3f physics:angularVelocity = (0.27570394, -0.025699625, 3.5013492)
+            vector3f physics:velocity = (-0.00040335336, 0.0018990819, -0.00072396884)
+            quatf xformOp:orient = (-0.70692074, 0.7072921, -0.0007371139, -0.0006846821)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (19.550193786621094, -12.8765869140625, 1.0911730527877808)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
     }
 }
@@ -5795,6 +6193,102 @@ def "Render" (
                 custom bool overrideClipRange = 0
                 uniform int2 resolution = (1280, 720)
             }
+
+            def RenderProduct "Replicator_85" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </World/iw_hub_ROS/chassis/front_hawk/left/camera_left>
+                custom string ogPostProcessPath = "/Render/OmniverseKit/HydraTextures/Replicator_85/PostRender"
+                bool omni:rtx:material:db:syncLoads = 1
+                bool omni:rtx:rt:ecoMode:enabled = 0
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                rel orderedVars = [
+                    </Render/Vars/LdrColorSD>,
+                    </Render/Vars/LdrColor>,
+                ]
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1920, 1200)
+            }
+
+            def RenderProduct "Replicator_86" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </World/iw_hub_ROS/chassis/front_hawk/right/camera_right>
+                custom string ogPostProcessPath = "/Render/OmniverseKit/HydraTextures/Replicator_86/PostRender"
+                bool omni:rtx:material:db:syncLoads = 1
+                bool omni:rtx:rt:ecoMode:enabled = 0
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                rel orderedVars = [
+                    </Render/Vars/LdrColorSD>,
+                    </Render/Vars/LdrColor>,
+                ]
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1920, 1200)
+            }
+
+            def RenderProduct "Replicator_87" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </World/ur10e_robotiq2f_140_ROS/ur10e_robotiq2f_140/wrist_3_link/wrist_rgbd_camera>
+                custom string ogPostProcessPath = "/Render/OmniverseKit/HydraTextures/Replicator_87/PostRender"
+                bool omni:rtx:material:db:syncLoads = 1
+                bool omni:rtx:rt:ecoMode:enabled = 0
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                rel orderedVars = [
+                    </Render/Vars/LdrColorSD>,
+                    </Render/Vars/DistanceToImagePlaneSD>,
+                    </Render/Vars/LdrColor>,
+                ]
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1280, 720)
+            }
+
+            def RenderProduct "Replicator_88" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </World/iw_hub_ROS/chassis/Lidar_Front/RPLidar_S2E>
+                custom string ogPostProcessPath = "/Render/OmniverseKit/HydraTextures/Replicator_88/PostRender"
+                bool omni:rtx:material:db:syncLoads = 1
+                bool omni:rtx:rt:ecoMode:enabled = 0
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                rel orderedVars = [
+                    </Render/Vars/GenericModelOutput>,
+                    </Render/Vars/RtxSensorMetadata>,
+                ]
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1280, 720)
+            }
+
+            def RenderProduct "Replicator_89" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </World/iw_hub_ROS/chassis/Lidar_Rear/RPLidar_S2E>
+                custom string ogPostProcessPath = "/Render/OmniverseKit/HydraTextures/Replicator_89/PostRender"
+                bool omni:rtx:material:db:syncLoads = 1
+                bool omni:rtx:rt:ecoMode:enabled = 0
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                rel orderedVars = [
+                    </Render/Vars/GenericModelOutput>,
+                    </Render/Vars/RtxSensorMetadata>,
+                ]
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1280, 720)
+            }
         }
     }
 
@@ -5891,6 +6385,11 @@ def "Render" (
             </Render/OmniverseKit/HydraTextures/Replicator_82>,
             </Render/OmniverseKit/HydraTextures/Replicator_83>,
             </Render/OmniverseKit/HydraTextures/Replicator_84>,
+            </Render/OmniverseKit/HydraTextures/Replicator_85>,
+            </Render/OmniverseKit/HydraTextures/Replicator_86>,
+            </Render/OmniverseKit/HydraTextures/Replicator_87>,
+            </Render/OmniverseKit/HydraTextures/Replicator_88>,
+            </Render/OmniverseKit/HydraTextures/Replicator_89>,
         ]
     }
 
